@@ -1,0 +1,170 @@
+'use client';
+import { useState } from 'react';
+
+export default function WelcomeGenerator() {
+  const [communityName, setCommunityName] = useState('');
+  const [communityType, setCommunityType] = useState('');
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState(null);
+
+  const generateMessages = async () => {
+    if (!communityName.trim()) {
+      alert('Please enter your community name!');
+      return;
+    }
+
+    setLoading(true);
+    
+    // Simulate AI generation with templates
+    setTimeout(() => {
+      const templates = [
+        {
+          title: "Warm & Friendly",
+          message: `Hey there! 👋\n\nWelcome to ${communityName}! We're so excited to have you here.\n\nThis is a space where ${communityType || 'members'} come together to learn, grow, and support each other. Feel free to introduce yourself in the chat - we'd love to get to know you!\n\nIf you have any questions, don't hesitate to reach out. Let's make great things happen together! 🚀`
+        },
+        {
+          title: "Professional & Direct",
+          message: `Welcome to ${communityName}!\n\nYou now have access to all our exclusive resources and community features. Here's what you can do:\n\n• Explore our content library\n• Connect with other ${communityType || 'members'}\n• Participate in discussions\n• Access exclusive tools and resources\n\nWe're here to support your journey. Let's get started!`
+        },
+        {
+          title: "Energetic & Motivational",
+          message: `🎉 WELCOME TO ${communityName.toUpperCase()}! 🎉\n\nYou just made one of the BEST decisions for your ${communityType || 'journey'}!\n\nThis community is packed with like-minded people who are ready to help you WIN. We're not just a group - we're a FAMILY.\n\n✨ Get ready to:\n• Level up your skills\n• Network with amazing people\n• Access game-changing resources\n\nDrop a message and introduce yourself - we can't wait to meet you! 💪`
+        },
+        {
+          title: "Simple & Clear",
+          message: `Welcome to ${communityName}!\n\nYou're all set up and ready to go. Take a moment to:\n\n1. Check out the getting started guide\n2. Say hello in the chat\n3. Explore what we have to offer\n\nGlad to have you here!`
+        },
+        {
+          title: "Value-Focused",
+          message: `Welcome to ${communityName}! 🌟\n\nYou've joined a community of ${communityType || 'dedicated members'} who are serious about growth.\n\nWhat you get here:\n→ Expert guidance and support\n→ Proven strategies and frameworks\n→ A network of driven individuals\n→ Resources you won't find anywhere else\n\nThis is YOUR space to ask questions, share wins, and accelerate your progress. We're excited to see what you'll achieve!\n\nIntroduce yourself when you're ready - your journey starts now! 💯`
+        }
+      ];
+
+      setMessages(templates);
+      setLoading(false);
+    }, 1500);
+  };
+
+  const copyToClipboard = (text, index) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(index);
+    setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-4 md:p-8">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3">
+            Welcome Message Generator
+          </h1>
+          <p className="text-lg text-gray-600">
+            Create perfect welcome messages for your Whop community in seconds
+          </p>
+        </div>
+
+        {/* Input Section */}
+        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8">
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Community Name *
+              </label>
+              <input
+                type="text"
+                value={communityName}
+                onChange={(e) => setCommunityName(e.target.value)}
+                placeholder="e.g., Elite Trading Academy"
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Community Type (Optional)
+              </label>
+              <input
+                type="text"
+                value={communityType}
+                onChange={(e) => setCommunityType(e.target.value)}
+                placeholder="e.g., traders, fitness enthusiasts, entrepreneurs"
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+              />
+            </div>
+
+            <button
+              onClick={generateMessages}
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-4 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center">
+                  <svg className="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Generating Messages...
+                </span>
+              ) : (
+                '✨ Generate Welcome Messages'
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Results Section */}
+        {messages.length > 0 && (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">
+              Your Welcome Messages 👇
+            </h2>
+            
+            {messages.map((msg, index) => (
+              <div key={index} className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-200">
+                <div className="flex justify-between items-start mb-4">
+                  <h3 className="text-xl font-bold text-gray-900">{msg.title}</h3>
+                  <button
+                    onClick={() => copyToClipboard(msg.message, index)}
+                    className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
+                      copiedIndex === index
+                        ? 'bg-green-500 text-white'
+                        : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
+                    }`}
+                  >
+                    {copiedIndex === index ? '✓ Copied!' : '📋 Copy'}
+                  </button>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-4 border-2 border-gray-200">
+                  <pre className="whitespace-pre-wrap font-sans text-gray-800 text-sm leading-relaxed">
+                    {msg.message}
+                  </pre>
+                </div>
+              </div>
+            ))}
+
+            <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 text-center">
+              <p className="text-blue-900 font-semibold mb-2">
+                💡 Pro Tip
+              </p>
+              <p className="text-blue-800 text-sm">
+                Copy the message you like best and paste it into your Whop onboarding app or chat!
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {messages.length === 0 && !loading && (
+          <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+            <div className="text-6xl mb-4">✉️</div>
+            <p className="text-gray-600 text-lg">
+              Enter your community details above and click generate to create welcome messages!
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

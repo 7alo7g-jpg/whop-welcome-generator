@@ -1,0 +1,12 @@
+export const metadata = {
+  title: 'Welcome Message Generator - Whop App',
+  description: 'Generate perfect welcome messages for your Whop community',
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
+}
